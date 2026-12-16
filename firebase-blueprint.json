@@ -1,0 +1,647 @@
+{
+  "entities": {
+    "Donor": {
+      "title": "Donor",
+      "description": "A registered blood donor record owned by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "bloodGroup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]{10,20}$"
+        },
+        "age": {
+          "type": "integer",
+          "description": "Donor age between 18 and 65."
+        },
+        "lastDonationDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "donationCount": {
+          "type": "integer",
+          "description": "Total recorded donations (0 to 500)."
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "bloodGroup",
+        "city",
+        "phone",
+        "age",
+        "lastDonationDate",
+        "donationCount",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Hospital": {
+      "title": "Hospital",
+      "description": "A hospital blood bank entry in the user's India hospital directory.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s]{7,24}$"
+        },
+        "bloodBankDesk": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "isSample": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "city",
+        "state",
+        "phone",
+        "bloodBankDesk",
+        "isSample",
+        "createdAt"
+      ]
+    },
+    "BloodRequest": {
+      "title": "BloodRequest",
+      "description": "An emergency or scheduled hospital blood request.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "hospitalCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "bloodGroup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "unitsNeeded": {
+          "type": "integer"
+        },
+        "patientReference": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["emergency", "urgent", "standard"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "fulfilled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "hospitalId",
+        "hospitalName",
+        "hospitalCity",
+        "bloodGroup",
+        "unitsNeeded",
+        "patientReference",
+        "urgency",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DonorNotification": {
+      "title": "DonorNotification",
+      "description": "A donor dispatch alert linked to a hospital blood request.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requestId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "donorPhone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20
+        },
+        "donorBloodGroup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "requestedBloodGroup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "hospitalCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "isEligibleNow": {
+          "type": "boolean"
+        },
+        "eligibleDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "trigger": {
+          "type": "string",
+          "enum": ["shortage_request", "hospital_request", "late_registration"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "requestId",
+        "donorId",
+        "donorName",
+        "donorPhone",
+        "donorBloodGroup",
+        "requestedBloodGroup",
+        "hospitalName",
+        "hospitalCity",
+        "isEligibleNow",
+        "eligibleDate",
+        "message",
+        "trigger",
+        "createdAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A persisted multi-turn Gemini chatbot conversation message.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "modelUsed": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "sourcesCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "role",
+        "text",
+        "modelUsed",
+        "sourcesCount",
+        "createdAt"
+      ]
+    },
+    "EmergencyAlert": {
+      "title": "EmergencyAlert",
+      "description": "A live shared emergency blood requirement broadcast interconnecting patients, donors, and hospitals.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "creatorRole": {
+          "type": "string",
+          "enum": ["patient_family", "hospital", "donor"]
+        },
+        "bloodGroup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "unitsNeeded": {
+          "type": "integer"
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["critical", "urgent", "standard"]
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "district": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "hospitalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "hospitalPhone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s]{3,24}$"
+        },
+        "patientNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "responding", "fulfilled"]
+        },
+        "responsesCount": {
+          "type": "integer"
+        },
+        "isPublicBroadcast": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "creatorId",
+        "creatorName",
+        "creatorRole",
+        "bloodGroup",
+        "unitsNeeded",
+        "urgency",
+        "state",
+        "district",
+        "hospitalName",
+        "hospitalPhone",
+        "patientNote",
+        "status",
+        "responsesCount",
+        "isPublicBroadcast",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EmergencyResponse": {
+      "title": "EmergencyResponse",
+      "description": "A live donor or hospital pledge responding to an active EmergencyAlert.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "alertId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "responderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "responderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "responderRole": {
+          "type": "string",
+          "enum": ["donor", "hospital", "volunteer"]
+        },
+        "donorBloodGroup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "callbackPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[0-9+\\-\\s]{7,24}$"
+        },
+        "etaMinutes": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "isPublicResponse": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "alertId",
+        "responderId",
+        "responderName",
+        "responderRole",
+        "donorBloodGroup",
+        "city",
+        "callbackPhone",
+        "etaMinutes",
+        "message",
+        "isPublicResponse",
+        "createdAt"
+      ]
+    },
+    "NetworkProfile": {
+      "title": "NetworkProfile",
+      "description": "An opt-in connected presence profile linking donors, hospitals, and coordinators on the live network.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["donor", "hospital", "patient"]
+        },
+        "bloodGroup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "district": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "dispatchPhone": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^([0-9+\\-\\s]{7,24})?$"
+        },
+        "availableNow": {
+          "type": "boolean"
+        },
+        "isOptedIn": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "displayName",
+        "role",
+        "bloodGroup",
+        "state",
+        "district",
+        "organization",
+        "dispatchPhone",
+        "availableNow",
+        "isOptedIn",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/donors/{donorId}": {
+      "schema": { "$ref": "#/entities/Donor" },
+      "description": "Private user-scoped blood donor registry records containing donor PII."
+    },
+    "/users/{userId}/hospitals/{hospitalId}": {
+      "schema": { "$ref": "#/entities/Hospital" },
+      "description": "User-scoped Indian hospital blood bank directory."
+    },
+    "/users/{userId}/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/BloodRequest" },
+      "description": "User-scoped hospital blood requests with terminal fulfilled state."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/DonorNotification" },
+      "description": "User-scoped donor notification log."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User-scoped Gemini multi-turn chat history."
+    },
+    "/emergencyAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/EmergencyAlert" },
+      "description": "Shared real-time emergency blood requirement broadcasts connecting patients, donors, and hospitals."
+    },
+    "/emergencyAlerts/{alertId}/responses/{responseId}": {
+      "schema": { "$ref": "#/entities/EmergencyResponse" },
+      "description": "Live donor and hospital pledges responding to an active emergency alert."
+    },
+    "/networkProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/NetworkProfile" },
+      "description": "Opt-in live presence directory connecting donors, hospitals, and coordinators."
+    }
+  }
+}

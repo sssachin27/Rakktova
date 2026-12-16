@@ -1,0 +1,238 @@
+import type { Donor, Hospital } from '../types/blood';
+
+/**
+ * Compute an ISO date string (YYYY-MM-DD) offset by `daysAgo` from a reference date.
+ */
+function dateDaysAgo(daysAgo: number, now: Date = new Date()): string {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  d.setDate(d.getDate() - daysAgo);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function createSampleDonors(now: Date = new Date()): Donor[] {
+  const isoNow = now.toISOString();
+  return [
+    {
+      id: 'sample-donor-1',
+      name: 'Aarav Sharma',
+      bloodGroup: 'O-',
+      city: 'New Delhi',
+      phone: '9800000101',
+      age: 29,
+      lastDonationDate: dateDaysAgo(135, now),
+      donationCount: 6,
+      isSample: true,
+      createdAt: isoNow,
+    },
+    {
+      id: 'sample-donor-2',
+      name: 'Priya Nair',
+      bloodGroup: 'A+',
+      city: 'Bengaluru',
+      phone: '9800000102',
+      age: 32,
+      lastDonationDate: dateDaysAgo(110, now),
+      donationCount: 4,
+      isSample: true,
+      createdAt: isoNow,
+    },
+    {
+      id: 'sample-donor-3',
+      name: 'Rohan Deshmukh',
+      bloodGroup: 'B+',
+      city: 'Mumbai',
+      phone: '9800000103',
+      age: 26,
+      lastDonationDate: null,
+      donationCount: 0,
+      isSample: true,
+      createdAt: isoNow,
+    },
+    {
+      id: 'sample-donor-4',
+      name: 'Ananya Chatterjee',
+      bloodGroup: 'O+',
+      city: 'Kolkata',
+      phone: '9800000104',
+      age: 35,
+      lastDonationDate: dateDaysAgo(148, now),
+      donationCount: 5,
+      isSample: true,
+      createdAt: isoNow,
+    },
+    {
+      id: 'sample-donor-5',
+      name: 'Karthik Subramanian',
+      bloodGroup: 'AB+',
+      city: 'Chennai',
+      phone: '9800000105',
+      age: 41,
+      lastDonationDate: dateDaysAgo(32, now), // In 90-day recovery window
+      donationCount: 8,
+      isSample: true,
+      createdAt: isoNow,
+    },
+    {
+      id: 'sample-donor-6',
+      name: 'Meera Patel',
+      bloodGroup: 'A-',
+      city: 'Ahmedabad',
+      phone: '9800000106',
+      age: 28,
+      lastDonationDate: dateDaysAgo(102, now),
+      donationCount: 3,
+      isSample: true,
+      createdAt: isoNow,
+    },
+    {
+      id: 'sample-donor-7',
+      name: 'Vikram Kulkarni',
+      bloodGroup: 'Bombay (Oh)',
+      city: 'Mumbai',
+      phone: '9800000107',
+      age: 34,
+      lastDonationDate: dateDaysAgo(45, now), // Cooling down — demonstrates shortage + scheduled alert
+      donationCount: 7,
+      isSample: true,
+      createdAt: isoNow,
+    },
+    {
+      id: 'sample-donor-8',
+      name: 'Divya Reddy',
+      bloodGroup: 'Rh-null',
+      city: 'Hyderabad',
+      phone: '9800000108',
+      age: 30,
+      lastDonationDate: dateDaysAgo(180, now),
+      donationCount: 2,
+      isSample: true,
+      createdAt: isoNow,
+    },
+  ];
+}
+
+export const SAMPLE_HOSPITALS: Hospital[] = [
+  {
+    id: 'hosp-aiims-delhi',
+    name: 'AIIMS Blood Bank, New Delhi',
+    city: 'New Delhi',
+    state: 'Delhi',
+    phone: '01126593726',
+    bloodBankDesk: 'Main Blood Centre, Ansari Nagar',
+    isSample: true,
+  },
+  {
+    id: 'hosp-kem-mumbai',
+    name: 'KEM Hospital Blood Centre',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    phone: '02224107000',
+    bloodBankDesk: 'Parel Blood Transfusion Dept.',
+    isSample: true,
+  },
+  {
+    id: 'hosp-cmc-vellore',
+    name: 'Christian Medical College (CMC) Blood Bank',
+    city: 'Vellore',
+    state: 'Tamil Nadu',
+    phone: '04162282010',
+    bloodBankDesk: 'Transfusion Medicine, Ida Scudder Rd',
+    isSample: true,
+  },
+  {
+    id: 'hosp-narayana-blr',
+    name: 'Narayana Health City Blood Bank',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    phone: '08071222222',
+    bloodBankDesk: 'Bommasandra Transfusion Wing',
+    isSample: true,
+  },
+  {
+    id: 'hosp-apollo-chennai',
+    name: 'Apollo Hospitals Blood Centre',
+    city: 'Chennai',
+    state: 'Tamil Nadu',
+    phone: '04428293333',
+    bloodBankDesk: 'Greams Road Emergency Desk',
+    isSample: true,
+  },
+  {
+    id: 'hosp-pgimer-chd',
+    name: 'PGIMER Transfusion Medicine Dept.',
+    city: 'Chandigarh',
+    state: 'Chandigarh',
+    phone: '01722756480',
+    bloodBankDesk: 'Sector 12 Blood Bank',
+    isSample: true,
+  },
+  {
+    id: 'hosp-sskm-kolkata',
+    name: 'IPGME&R SSKM Hospital Blood Bank',
+    city: 'Kolkata',
+    state: 'West Bengal',
+    phone: '03322041101',
+    bloodBankDesk: 'Central Blood Bank, AJC Bose Rd',
+    isSample: true,
+  },
+  {
+    id: 'hosp-nims-hyd',
+    name: 'NIMS Hospital Blood Bank',
+    city: 'Hyderabad',
+    state: 'Telangana',
+    phone: '04023489000',
+    bloodBankDesk: 'Panjagutta Transfusion Centre',
+    isSample: true,
+  },
+  {
+    id: 'hosp-sassoon-pune',
+    name: 'Sassoon General Hospital Blood Bank',
+    city: 'Pune',
+    state: 'Maharashtra',
+    phone: '02026128000',
+    bloodBankDesk: 'Station Road Blood Centre',
+    isSample: true,
+  },
+  {
+    id: 'hosp-civil-ahm',
+    name: 'Civil Hospital Blood Bank, Asarwa',
+    city: 'Ahmedabad',
+    state: 'Gujarat',
+    phone: '07922683721',
+    bloodBankDesk: 'Trauma & Blood Bank Block',
+    isSample: true,
+  },
+  {
+    id: 'hosp-sms-jaipur',
+    name: 'SMS Hospital Blood Bank',
+    city: 'Jaipur',
+    state: 'Rajasthan',
+    phone: '01412518222',
+    bloodBankDesk: 'JLN Marg Central Blood Bank',
+    isSample: true,
+  },
+];
+
+export const INDIAN_CITY_SUGGESTIONS: string[] = [
+  'New Delhi',
+  'Mumbai',
+  'Bengaluru',
+  'Chennai',
+  'Kolkata',
+  'Hyderabad',
+  'Pune',
+  'Ahmedabad',
+  'Jaipur',
+  'Chandigarh',
+  'Vellore',
+  'Lucknow',
+  'Kochi',
+  'Indore',
+  'Bhopal',
+  'Patna',
+  'Surat',
+  'Nagpur',
+];

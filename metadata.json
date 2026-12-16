@@ -1,0 +1,6 @@
+{
+  "name": "Blood Donor Finder",
+  "description": "Emergency blood donor search, donor registration, rare blood group registry, Indian hospital directory, and compatibility alert system.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

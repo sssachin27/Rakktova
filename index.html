@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blood Donor Finder — Emergency Donor Search & Rare Blood Registry</title>
+    <meta
+      name="description"
+      content="Find compatible blood donors quickly in an emergency across all 8 ABO/Rh and 17 rare blood groups, register as a donor, and coordinate with hospitals across India."
+    />
+    <meta property="og:title" content="Blood Donor Finder — Emergency Donor Search & Rare Blood Registry" />
+    <meta
+      property="og:description"
+      content="Find compatible blood donors quickly in an emergency across all 8 ABO/Rh and 17 rare blood groups, register as a donor, and coordinate with hospitals across India."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('bdf_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-red-100 selection:text-red-900 dark:selection:bg-red-950 dark:selection:text-red-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
